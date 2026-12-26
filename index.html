@@ -94,10 +94,23 @@
       4) Do NOT put Telegram bot tokens or Meta CAPI access tokens in this file.
       5) Verified join tracking needs a separate Cloudflare Pages Functions/Worker backend.
     */
-    const TELEGRAM_LINK = "https://t.me/YOUR_TELEGRAM_USERNAME";
-    const CHANNEL_DISPLAY_NAME = "Market Learning Community";
-    const META_PIXEL_ID = ""; // Optional: public Pixel ID only. Never place CAPI access token here.
-    const TRACKING_START_ENDPOINT = "/api/start"; // Backend endpoint to be implemented separately.
+    // ============================================================
+    // EDIT THESE SETTINGS HERE (GitHub > index.html > find "EDIT THESE")
+    // ============================================================
+    const TELEGRAM_LINK = "https://t.me/YOUR_TELEGRAM_USERNAME"; // 1) Client's Telegram invite/channel link
+    const CHANNEL_DISPLAY_NAME = "Market Learning Community";  // 2) Name shown on the page
+    const META_PIXEL_ID = "PASTE_META_PIXEL_ID_HERE";           // 3) Meta Events Manager > Pixel ID (public ID only)
+    const TRACKING_START_ENDPOINT = "/api/start";              // 4) Cloudflare backend endpoint
+
+    // SECURITY: Do NOT add these secrets anywhere in index.html:
+    // TELEGRAM_BOT_TOKEN      -> Cloudflare Pages > Settings > Variables and Secrets
+    // TELEGRAM_CHANNEL_ID     -> Cloudflare Pages > Settings > Variables and Secrets
+    // META_CAPI_ACCESS_TOKEN  -> Cloudflare Pages > Settings > Variables and Secrets
+    // META_TEST_EVENT_CODE    -> Cloudflare Pages > Settings > Variables and Secrets (testing only)
+    //
+    // These server-side settings are read by Cloudflare Pages Functions/Worker,
+    // NOT by this browser file. A frontend-only page cannot verify Telegram joins
+    // or send secure server-side Meta CAPI events by itself.
 
     document.getElementById("joinBtn").href = TELEGRAM_LINK;
     document.getElementById("channelName").textContent = CHANNEL_DISPLAY_NAME;
