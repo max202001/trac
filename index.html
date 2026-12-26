@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>MarketLens | Learn the Market</title>
+  <meta name="description" content="Explore market education, trading concepts and financial learning resources.">
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2b;--panel2:#102338;--line:rgba(170,205,230,.15);--text:#eef6ff;--muted:#9bb0c4;--mint:#62e6c5;--blue:#70aaff;--orange:#ffbd75}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#12324a 0,transparent 34%),radial-gradient(circle at 0% 35%,#10253a 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    .wrap{width:min(100% - 28px,520px);margin:0 auto;padding:18px 0 26px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:2px;font-weight:800;color:#c8d8e8}.mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(145deg,var(--mint),#3486a8);display:grid;place-items:center;color:#061622;font-weight:900;font-size:17px;box-shadow:0 8px 25px #42d6bb35}.live{font-size:10px;letter-spacing:1.2px;color:var(--mint);border:1px solid #62e6c54d;border-radius:99px;padding:7px 10px;background:#62e6c510}
+    .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:27px;background:linear-gradient(145deg,#12283a 0%,#0b1928 58%,#102b36 100%);padding:24px 21px 20px;box-shadow:0 22px 70px #0005}.hero:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #62e6c51c;border-radius:50%;right:-92px;top:-86px;box-shadow:0 0 0 22px #62e6c509,0 0 0 48px #62e6c506}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--mint);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}h1{font-size:clamp(32px,8vw,43px);line-height:1.08;letter-spacing:-1.8px;margin:15px 0 12px;max-width:360px}h1 span{color:var(--mint)}.sub{font-size:13px;line-height:1.7;color:#a9bdce;max-width:390px;margin:0}.chart{height:115px;margin:18px -3px 7px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.chart-label{position:absolute;right:7px;top:4px;font-size:9px;letter-spacing:1.4px;color:#8ca8bc}
+    .profile{display:flex;align-items:center;gap:13px;padding:15px 0 16px}.avatar{width:53px;height:53px;flex:none;border-radius:17px;border:1px solid #62e6c55c;background:linear-gradient(145deg,#1e4555,#0b1a2a);display:grid;place-items:center;font-size:22px;color:var(--mint);font-weight:800}.profile strong{display:block;font-size:15px;letter-spacing:.2px}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.verified{margin-left:auto;color:var(--mint);font-size:10px;border:1px solid #62e6c54d;padding:6px 8px;border-radius:99px}
+    .cta{width:100%;border:0;border-radius:15px;padding:17px 18px;background:linear-gradient(100deg,#62e6c5,#6fc6db);color:#05202a;font-weight:900;font-size:14px;letter-spacing:.2px;display:flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;box-shadow:0 12px 30px #42d6bb25;cursor:pointer;transition:transform .2s,filter .2s}.cta:hover{transform:translateY(-2px);filter:brightness(1.06)}.cta span{font-size:18px}.hint{text-align:center;color:#8198ab;font-size:10px;margin:10px 0 0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.stat{padding:13px 9px;border-radius:15px;background:#0d1b2b;border:1px solid var(--line);text-align:center}.stat b{display:block;font-size:16px;color:var(--mint);letter-spacing:-.5px}.stat span{display:block;font-size:9px;color:#91a8ba;margin-top:5px;line-height:1.3}
+    .section{margin-top:17px;padding:18px;border-radius:20px;background:linear-gradient(145deg,#0e1d2c,#0b1725);border:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.section h2{font-size:14px;margin:0;letter-spacing:.1px}.tag{font-size:9px;color:var(--blue);background:#70aaff12;border:1px solid #70aaff30;padding:5px 8px;border-radius:99px}.topics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.topic{background:#122538;border:1px solid #b5d7ed12;border-radius:13px;padding:12px}.topic i{font-style:normal;font-size:16px}.topic b{display:block;font-size:11px;margin-top:8px}.topic small{display:block;color:#91a8ba;font-size:9px;line-height:1.45;margin-top:4px}
+    .note{font-size:10px;line-height:1.65;color:#8fa5b8;margin:14px 2px 0}.footer{text-align:center;padding:19px 8px 4px;color:#7890a5;font-size:10px;line-height:1.9}.footer b{color:#d2e2ef;letter-spacing:1.3px}.links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px}.links button{background:none;border:0;color:#a7bdce;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;padding:3px}
+    .modal{position:fixed;inset:0;background:#020812c9;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:10}.modal.show{display:flex}.sheet{width:min(100%,520px);max-height:82vh;overflow:auto;border:1px solid #456176;background:#0d1b2b;border-radius:22px;padding:20px;box-shadow:0 20px 70px #0009}.sheet h3{margin:0 0 10px;font-size:17px}.sheet p{font-size:12px;color:#b1c3d2;line-height:1.7}.close{float:right;border:1px solid var(--line);background:#14283a;color:#eaf4fc;border-radius:10px;padding:7px 10px;cursor:pointer}.cookie-actions{display:flex;gap:9px;margin-top:15px}.cookie-actions button{flex:1;border:1px solid var(--line);border-radius:11px;padding:12px;background:#14283a;color:#eaf4fc;font-weight:700;cursor:pointer}.cookie-actions .accept{background:var(--mint);color:#06202a;border:0}
+    @media(min-width:520px){.wrap{padding-top:28px}.hero{padding:28px 26px 22px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="mark">M</div><span>MARKETLENS</span></div>
+      <div class="live"><span class="dot" style="display:inline-block;margin-right:6px"></span>LEARNING HUB</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> MARKET KNOWLEDGE • MADE CLEAR</div>
+      <h1>Understand the<br><span>Market Moves.</span></h1>
+      <p class="sub">Explore market basics, chart concepts and educational insights in one focused Telegram community.</p>
+      <div class="chart" aria-hidden="true">
+        <div class="chart-label">MARKET STUDY / VISUAL</div>
+        <svg viewBox="0 0 420 115" preserveAspectRatio="none">
+          <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#62e6c5" stop-opacity=".25"/><stop offset="1" stop-color="#62e6c5" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 91 L28 79 L53 84 L78 55 L104 67 L131 48 L157 61 L184 35 L211 49 L237 27 L263 42 L290 20 L317 34 L344 13 L370 25 L397 8 L420 14 L420 115 L0 115Z" fill="url(#fill)"/>
+          <path d="M0 91 L28 79 L53 84 L78 55 L104 67 L131 48 L157 61 L184 35 L211 49 L237 27 L263 42 L290 20 L317 34 L344 13 L370 25 L397 8 L420 14" fill="none" stroke="#62e6c5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M0 105 H420 M0 75 H420 M0 45 H420 M0 15 H420" stroke="#b9d6e7" stroke-opacity=".10" stroke-dasharray="3 6"/>
+        </svg>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="avatar">ML</div>
+        <div><strong id="channelName">Market Learning Community</strong><small>Educational updates on Telegram</small></div>
+        <div class="verified">● COMMUNITY</div>
+      </div>
+      <a class="cta" id="joinBtn" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener"><span>↗</span> JOIN TELEGRAM COMMUNITY</a>
+      <p class="hint">Free educational community · Telegram opens in a new tab</p>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b>01</b><span>Market<br>Fundamentals</span></div>
+      <div class="stat"><b>02</b><span>Chart Reading<br>Concepts</span></div>
+      <div class="stat"><b>03</b><span>Risk Awareness<br>Education</span></div>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><h2>Explore learning topics</h2><span class="tag">EDUCATION</span></div>
+      <div class="topics">
+        <div class="topic"><i>⌁</i><b>Technical concepts</b><small>Learn what common chart patterns and indicators mean.</small></div>
+        <div class="topic"><i>◫</i><b>Market basics</b><small>Understand market terminology and how markets work.</small></div>
+        <div class="topic"><i>◎</i><b>Risk awareness</b><small>Learn about uncertainty, volatility and risk management.</small></div>
+        <div class="topic"><i>▤</i><b>Learning resources</b><small>Explore educational notes and market-related explainers.</small></div>
+      </div>
+      <p class="note">Content is provided for general educational and informational purposes only. It is not investment advice, a recommendation, or a promise of returns. Markets involve risk; make independent, informed decisions.</p>
+    </section>
+
+    <footer class="footer">
+      <b>AD MANAGED BY SNOWADS</b>
+      <div class="links">
+        <button type="button" data-modal="privacy">Privacy Policy</button>
+        <button type="button" data-modal="disclaimer">Disclaimer</button>
+        <button type="button" data-modal="cookies">Cookie Settings</button>
+      </div>
+      <div style="margin-top:10px">© <span id="year"></span> MarketLens. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet">
+      <button class="close" id="closeModal" type="button">Close ✕</button>
+      <h3 id="modalTitle">Information</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      QUICK EDIT:
+      1) Replace YOUR_TELEGRAM_USERNAME with the client's public Telegram username/link.
+      2) Update CHANNEL_DISPLAY_NAME.
+      3) Set META_PIXEL_ID only if the site owner has configured consent and a valid Pixel.
+      4) Do NOT put Telegram bot tokens or Meta CAPI access tokens in this file.
+      5) Verified join tracking needs a separate Cloudflare Pages Functions/Worker backend.
+    */
+    const TELEGRAM_LINK = "https://t.me/YOUR_TELEGRAM_USERNAME";
+    const CHANNEL_DISPLAY_NAME = "Market Learning Community";
+    const META_PIXEL_ID = ""; // Optional: public Pixel ID only. Never place CAPI access token here.
+    const TRACKING_START_ENDPOINT = "/api/start"; // Backend endpoint to be implemented separately.
+
+    document.getElementById("joinBtn").href = TELEGRAM_LINK;
+    document.getElementById("channelName").textContent = CHANNEL_DISPLAY_NAME;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Consent-gated, optional Meta Pixel initialization.
+    function loadPixel() {
+      if (!META_PIXEL_ID || window.__pixelLoaded) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', META_PIXEL_ID); fbq('track','PageView'); window.__pixelLoaded = true;
+    }
+    const consent = localStorage.getItem("marketlens_analytics_consent");
+    if (consent === "yes") loadPixel();
+
+    document.getElementById("joinBtn").addEventListener("click", async () => {
+      // A click is NOT a verified Telegram join. This endpoint may create a session
+      // or redirect via a backend, but must not send a completed-join conversion.
+      try {
+        if (TRACKING_START_ENDPOINT && TRACKING_START_ENDPOINT.startsWith("/")) {
+          const response = await fetch(TRACKING_START_ENDPOINT, {
+            method: "POST", headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({event:"telegram_outbound_click", page_url:location.href})
+          });
+          // Backend response is intentionally not required for the ordinary Telegram link.
+          if (!response.ok) console.info("Tracking start endpoint not configured or unavailable.");
+        }
+      } catch (_) { /* Telegram navigation remains available if tracking is offline. */ }
+    });
+
+    const modal = document.getElementById("modal"), title = document.getElementById("modalTitle"), body = document.getElementById("modalBody");
+    const content = {
+      privacy: `<p><b>Privacy Policy</b></p><p>This page may use essential browser storage for preferences. If analytics are enabled with your consent, the configured analytics provider may receive usage information. The site owner should update this policy to accurately describe all data collected, the purpose, retention period, processors and contact details before publishing.</p><p>Do not submit passwords, payment details or sensitive personal information through this page.</p>`,
+      disclaimer: `<p><b>Educational information only</b></p><p>All market-related material is for general education and information. Nothing on this page or in the linked community is personalized financial, investment, legal or tax advice, or a recommendation to buy, sell or hold any asset. No result or return is guaranteed. Financial markets involve risk, including possible loss. Consider your circumstances and consult a qualified professional where appropriate.</p>`,
+      cookies: `<p>Choose whether this page may load optional analytics. Essential browser storage used to remember your choice remains active.</p><div class="cookie-actions"><button id="rejectCookies" type="button">Reject analytics</button><button class="accept" id="acceptCookies" type="button">Allow analytics</button></div>`
+    };
+    function openModal(which) {
+      title.textContent = which === "privacy" ? "Privacy Policy" : which === "disclaimer" ? "Disclaimer" : "Cookie Settings";
+      body.innerHTML = content[which]; modal.classList.add("show");
+      const yes = document.getElementById("acceptCookies"), no = document.getElementById("rejectCookies");
+      if (yes) yes.onclick = () => { localStorage.setItem("marketlens_analytics_consent","yes"); loadPixel(); modal.classList.remove("show"); };
+      if (no) no.onclick = () => { localStorage.setItem("marketlens_analytics_consent","no"); modal.classList.remove("show"); };
+    }
+    document.querySelectorAll("[data-modal]").forEach(btn => btn.addEventListener("click", () => openModal(btn.dataset.modal)));
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("show"); });
+  </script>
+</body>
+</html>
